@@ -3,7 +3,7 @@ workflows:
   vibe-player-android:
     name: VIBE PLAYER Android APK
     max_build_duration: 120
-    instance_type: linux_x2
+    instance_type: linux
 
     environment:
       vars:
