@@ -1,0 +1,30 @@
+
+workflows:
+  vibe-player-android:
+    name: VIBE PLAYER Android Build
+    max_build_duration: 120
+    instance_type: linux_x2
+
+    environment:
+      vars:
+        PACKAGE_NAME: "com.vibe.music.vibeplayer"
+      python: 3.11
+
+    scripts:
+      - name: Install system dependencies
+        script: |
+          sudo apt-get update
+          sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libffi-dev libssl-dev
+
+      - name: Install Buildozer
+        script: |
+          python3 -m pip install --upgrade pip setuptools wheel
+          python3 -m pip install buildozer cython==0.29.36
+
+      - name: Build Android APK
+        script: |
+          buildozer android debug
+
+    artifacts:
+      - bin/*.apk
+      
